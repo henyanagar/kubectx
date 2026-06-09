@@ -142,6 +142,15 @@ ln -s /opt/kubectx/completion/_kubens.zsh ~/.oh-my-zsh/custom/completions/_kuben
 echo "fpath=($ZSH/custom/completions $fpath)" >> ~/.zshrc
 ```
 
+If you installed `kubectx` and `kubens` with Homebrew, the completion scripts
+may be installed under Homebrew's prefix instead. You can locate them with
+`brew --prefix kubectx`, for example:
+
+```bash
+ln -s "$(brew --prefix kubectx)/share/zsh/site-functions/_kubectx" ~/.oh-my-zsh/custom/completions/_kubectx.zsh
+ln -s "$(brew --prefix kubectx)/share/zsh/site-functions/_kubens" ~/.oh-my-zsh/custom/completions/_kubens.zsh
+```
+
 If completion doesn't work, add `autoload -U compinit && compinit` to your
 `.zshrc` (similar to
 [`zsh-completions`](https://github.com/zsh-users/zsh-completions/blob/master/README.md#oh-my-zsh)).
